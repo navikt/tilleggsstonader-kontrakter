@@ -118,6 +118,7 @@ data class DrosjeInfo(
 data class UnntakFraOffentligTransport(
     val årsaker: EnumFlereValgFelt<ÅrsakKanIkkeBenytteOffentligTransport>?,
     val leveringOgHentingIBarnehage: LeveringOgHentingIBarnehage?,
+    val beskrivelseAvNødvendigUtstyr: VerdiFelt<String>? = null,
 ) : Avsnitt {
     override fun språkMapper(): Map<Språkkode, String> =
         mapOf(
