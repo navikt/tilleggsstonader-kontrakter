@@ -114,7 +114,7 @@ data class ArbeidOgOpphold(
 )
 
 data class OppholdUtenforNorge(
-    val land: Landvelger,
+    val land: Landvelger?,
     val arsakOppholdUtenforNorge: Map<ArsakOppholdUtenforNorgeType, Boolean>,
     val periode: Periode,
 )
