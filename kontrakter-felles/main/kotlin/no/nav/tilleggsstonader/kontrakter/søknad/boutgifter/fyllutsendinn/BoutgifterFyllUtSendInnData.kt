@@ -113,11 +113,16 @@ data class ArbeidOgOpphold(
     val oppholdUtenforNorgeNeste12mnd: OppholdUtenforNorge?,
 )
 
+/**
+ * Alle felter kan komme som null fra fyll-ut
+ */
 data class OppholdUtenforNorge(
     val land: Landvelger?,
-    val arsakOppholdUtenforNorge: Map<ArsakOppholdUtenforNorgeType, Boolean>,
-    val periode: Periode,
-)
+    val arsakOppholdUtenforNorge: Map<ArsakOppholdUtenforNorgeType, Boolean>?,
+    val periode: Periode?,
+) {
+    fun erTomt() = land == null && arsakOppholdUtenforNorge == null && periode == null
+}
 
 data class Landvelger(
     val value: String,
