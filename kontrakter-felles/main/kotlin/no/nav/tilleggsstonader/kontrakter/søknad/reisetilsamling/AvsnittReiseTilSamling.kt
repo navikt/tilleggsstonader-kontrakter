@@ -10,7 +10,6 @@ import no.nav.tilleggsstonader.kontrakter.søknad.SelectFelt
 import no.nav.tilleggsstonader.kontrakter.søknad.VerdiFelt
 import no.nav.tilleggsstonader.kontrakter.søknad.felles.AktivitetAvsnitt
 import no.nav.tilleggsstonader.kontrakter.søknad.felles.AnnenAktivitetType
-import no.nav.tilleggsstonader.kontrakter.søknad.felles.DrivstoffType
 import no.nav.tilleggsstonader.kontrakter.søknad.felles.ReisemåteAvsnitt
 
 data class TilleggsopplysningerAnnenAktivitetAvsnitt(
@@ -62,98 +61,5 @@ data class AvreiseadresseAvsnitt(
     override fun språkMapper(): Map<Språkkode, String> =
         mapOf(
             Språkkode.NB to "Avreiseadresse",
-        )
-}
-
-enum class Transportmiddel {
-    OFFENTLIG_TRANSPORT,
-    PRIVAT_BIL,
-    DROSJE,
-}
-
-enum class ÅrsakKanIkkeBenytteOffentligTransport {
-    DÅRLIG_TRANSPORTTILBUD,
-    HELSEMESSIGE_ÅRSAKER,
-    LEVERING_HENTING_I_BARNEHAGE,
-    FRAKT_AV_NØDVENDIG_UTSTYR,
-}
-
-enum class ÅrsakKanIkkeBenytteEgenBil {
-    HAR_IKKE_BIL_ELLER_FØRERKORT,
-    HELSEMESSIGE_ÅRSAKER,
-    FRAKT_AV_NØDVENDIG_UTSTYR,
-    ANNET,
-}
-
-data class OffentligTransportInfo(
-    val totalUtgifterOffentligTransport: VerdiFelt<String>?,
-) : Avsnitt {
-    override fun språkMapper(): Map<Språkkode, String> =
-        mapOf(
-            Språkkode.NB to "Offentlig transport",
-        )
-}
-
-data class PrivatBilInfo(
-    val benyttetEgenBil: EnumFelt<JaNei>?,
-    val betalteForReisen: EnumFelt<JaNei>?,
-    val infoBilKunDelerAvStrekning: InfoBilKunDelerAvStrekning?,
-    val utgifterPrivatBil: UtgifterPrivatBil?,
-) : Avsnitt {
-    override fun språkMapper(): Map<Språkkode, String> =
-        mapOf(
-            Språkkode.NB to "Privat bil",
-        )
-}
-
-data class DrosjeInfo(
-    val harTTKort: EnumFelt<JaNei>?,
-) : Avsnitt {
-    override fun språkMapper(): Map<Språkkode, String> =
-        mapOf(
-            Språkkode.NB to "Drosje",
-        )
-}
-
-data class UnntakFraOffentligTransport(
-    val årsaker: EnumFlereValgFelt<ÅrsakKanIkkeBenytteOffentligTransport>?,
-    val leveringOgHentingIBarnehage: LeveringOgHentingIBarnehage?,
-) : Avsnitt {
-    override fun språkMapper(): Map<Språkkode, String> =
-        mapOf(
-            Språkkode.NB to "Unntak fra offentlig transport",
-        )
-}
-
-data class LeveringOgHentingIBarnehage(
-    val gateadresse: VerdiFelt<String>?,
-    val postnummer: VerdiFelt<String>?,
-) : Avsnitt {
-    override fun språkMapper(): Map<Språkkode, String> =
-        mapOf(
-            Språkkode.NB to "Levering og henting i barnehage",
-        )
-}
-
-data class UtgifterPrivatBil(
-    val bompenger: VerdiFelt<String>?,
-    val ferge: VerdiFelt<String>?,
-    val piggdekkavgift: VerdiFelt<String>?,
-    val parkering: VerdiFelt<String>?,
-    val drivstoffType: EnumFelt<DrivstoffType>?,
-) : Avsnitt {
-    override fun språkMapper(): Map<Språkkode, String> =
-        mapOf(
-            Språkkode.NB to "Utgifter privat bil",
-        )
-}
-
-data class InfoBilKunDelerAvStrekning(
-    val strekningHvorBilBleBenyttet: VerdiFelt<String>?,
-    val antallKilometerKjørt: VerdiFelt<String>?,
-) : Avsnitt {
-    override fun språkMapper(): Map<Språkkode, String> =
-        mapOf(
-            Språkkode.NB to "Bil kun deler av strekning",
         )
 }
