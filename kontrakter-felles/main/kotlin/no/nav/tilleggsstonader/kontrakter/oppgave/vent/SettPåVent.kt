@@ -34,3 +34,9 @@ data class TaAvVentRequest(
     val frist: LocalDate,
     val endretAvEnhetsnr: String?,
 )
+
+data class TaAvVentSystemRequest(
+    val oppgaveId: Long,
+    val kommentar: String?,
+    val frist: LocalDate,
+)
