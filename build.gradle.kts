@@ -3,7 +3,7 @@ val javaVersion = JavaLanguageVersion.of(25)
 group = "no.nav.tilleggsstonader.kontrakter"
 
 plugins {
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
     `maven-publish`
     `java-library`
     id("com.diffplug.spotless") version "8.12.0"
