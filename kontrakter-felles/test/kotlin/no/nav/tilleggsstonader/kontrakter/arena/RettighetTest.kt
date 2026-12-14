@@ -9,6 +9,12 @@ import org.junit.jupiter.params.provider.EnumSource
 
 class RettighetTest {
     @Test
+    fun `reise for å komme i arbeid skal bare bruke Arena-rettigheten for arbeidssøkere`() {
+        assertThat(Rettighet.fraKodeArena("TSRREISARB").stønadstypeEllerFeil()).isEqualTo(Stønadstype.REISE_ARBEID)
+        assertThat(Rettighet.fraStønadstype(Stønadstype.REISE_ARBEID).map { it.kodeArena }).containsExactly("TSRREISARB")
+    }
+
+    @Test
     fun `skal mappe rettighet til stønadstype`() {
         assertThat(Rettighet.PASS_AV_BARN.stønadstype).isEqualTo(Stønadstype.BARNETILSYN)
         assertThat(Rettighet.PASS_AV_BARN_ARBEIDSSSØKERE.stønadstype).isEqualTo(Stønadstype.BARNETILSYN)

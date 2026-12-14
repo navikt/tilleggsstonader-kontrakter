@@ -35,6 +35,7 @@ fun Stønadstype.tilSkjematype() =
         Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO,
         Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR,
         -> Skjematype.SØKNAD_REISE_OPPSTART_AVSLUTNING_HJEMREISE
+        Stønadstype.REISE_ARBEID -> error("Søknadsskjema er ikke støttet for $this")
     }
 
 fun Skjematype.tilStønadstyper(): Set<Stønadstype> =

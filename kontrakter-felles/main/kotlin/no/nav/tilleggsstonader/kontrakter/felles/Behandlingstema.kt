@@ -18,6 +18,7 @@ enum class Behandlingstema(
 
     ReiseOppstartAvslutningHjemreiseTSO("ab0296"), // Støtte til reise oppstart/avslutning/hjemreise TSO
     ReiseOppstartAvslutningHjemreiseTSR("ab0295"), // Støtte til reise oppstart/avslutning/hjemreise TSR
+    ReiseArbeid("ab0297"),
     Feilutbetaling("ab0006"),
     Tilbakebetaling("ab0007"),
     ;
@@ -44,4 +45,5 @@ fun Stønadstype.tilBehandlingstema(): Behandlingstema =
         Stønadstype.FLYTTING_TSR -> Behandlingstema.FlyttingTSR
         Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO -> Behandlingstema.ReiseOppstartAvslutningHjemreiseTSO
         Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR -> Behandlingstema.ReiseOppstartAvslutningHjemreiseTSR
+        Stønadstype.REISE_ARBEID -> Behandlingstema.ReiseArbeid
     }

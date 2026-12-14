@@ -52,6 +52,10 @@ enum class Stønadstype(
         visningsnavn = "støtte til reise ved oppstart, avslutning og hjemreise",
         grunnlagAntallMånederBakITiden = 6,
     ),
+    REISE_ARBEID(
+        visningsnavn = "Reise for å komme i arbeid",
+        grunnlagAntallMånederBakITiden = 6,
+    ),
 }
 
 fun Stønadstype.gjelderDagligReise() = Stønadstype.DAGLIG_REISE_TSO == this || Stønadstype.DAGLIG_REISE_TSR == this
@@ -78,5 +82,6 @@ fun Stønadstype.behandlendeEnhet() =
         Stønadstype.REISE_TIL_SAMLING_TSR,
         Stønadstype.FLYTTING_TSR,
         Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR,
+        Stønadstype.REISE_ARBEID,
         -> Enhet.NAV_TILTAK_OSLO
     }

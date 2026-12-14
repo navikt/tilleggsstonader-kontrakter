@@ -243,4 +243,5 @@ val Stønadstype.dokumenttyper: Dokumentyper
                     kjøreliste = null,
                     kjørelisteVedlegg = null,
                 )
+            Stønadstype.REISE_ARBEID -> error("Dokumenttyper er ikke støttet for $this")
         }

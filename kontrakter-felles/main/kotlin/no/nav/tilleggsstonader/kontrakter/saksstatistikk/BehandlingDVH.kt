@@ -197,6 +197,7 @@ enum class SakYtelseDvh {
                 Stønadstype.FLYTTING_TSR -> TILLEGG_FLYTTING_TSR
                 Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO -> TILLEGG_REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO
                 Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR -> TILLEGG_REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR
+                Stønadstype.REISE_ARBEID -> error("Saksstatistikk er ikke støttet for $stønadstype")
             }
     }
 }
