@@ -1,11 +1,29 @@
 package no.nav.tilleggsstonader.kontrakter.oppgave
 
+import no.nav.tilleggsstonader.kontrakter.felles.Behandlingstema
+import no.nav.tilleggsstonader.kontrakter.felles.Enhet
 import no.nav.tilleggsstonader.kontrakter.felles.JsonMapperProvider.jsonMapper
+import no.nav.tilleggsstonader.kontrakter.felles.Stønadstype
+import no.nav.tilleggsstonader.kontrakter.felles.Tema
+import no.nav.tilleggsstonader.kontrakter.felles.behandlendeEnhet
+import no.nav.tilleggsstonader.kontrakter.felles.tilBehandlingstema
+import no.nav.tilleggsstonader.kontrakter.felles.tilTema
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 import tools.jackson.module.kotlin.readValue
 
 class FinnOppgaveRequestTest {
+    @Test
+    fun `reise for å komme i arbeid rutes til tiltaksenheten med eget behandlingstema`() {
+        val stønadstype = Stønadstype.REISE_ARBEID
+        val behandlingstema = stønadstype.tilBehandlingstema()
+
+        assertThat(stønadstype.tilTema()).isEqualTo(Tema.TSR)
+        assertThat(stønadstype.behandlendeEnhet()).isEqualTo(Enhet.NAV_TILTAK_OSLO)
+        assertThat(jsonMapper.writeValueAsString(behandlingstema)).isEqualTo("\"ab0297\"")
+        assertThat(jsonMapper.readValue<Behandlingstema>("\"ab0297\"")).isEqualTo(behandlingstema)
+    }
+
     @Test
     fun `Kan konvertere fra json til FinnOppgaveRequest`() {
         val finnOppgaveRequestString =

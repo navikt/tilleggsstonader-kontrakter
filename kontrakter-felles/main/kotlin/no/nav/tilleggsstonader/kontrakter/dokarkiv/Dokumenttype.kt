@@ -94,6 +94,14 @@ enum class Dokumenttype {
     REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR_INTERNT_VEDTAK,
     REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR_KLAGE_VEDTAKSBREV,
     REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR_KLAGE_INTERNT_VEDTAK,
+
+    REISE_ARBEID_SØKNAD,
+    REISE_ARBEID_SØKNAD_VEDLEGG,
+    REISE_ARBEID_VEDTAKSBREV,
+    REISE_ARBEID_FRITTSTÅENDE_BREV,
+    REISE_ARBEID_INTERNT_VEDTAK,
+    REISE_ARBEID_KLAGE_VEDTAKSBREV,
+    REISE_ARBEID_KLAGE_INTERNT_VEDTAK,
 }
 
 data class Dokumentyper(
@@ -240,6 +248,18 @@ val Stønadstype.dokumenttyper: Dokumentyper
                     interntVedtak = Dokumenttype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR_INTERNT_VEDTAK,
                     klageVedtaksbrev = Dokumenttype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR_KLAGE_VEDTAKSBREV,
                     klageInterntVedtak = Dokumenttype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR_KLAGE_INTERNT_VEDTAK,
+                    kjøreliste = null,
+                    kjørelisteVedlegg = null,
+                )
+            Stønadstype.REISE_ARBEID ->
+                Dokumentyper(
+                    søknad = Dokumenttype.REISE_ARBEID_SØKNAD,
+                    søknadVedlegg = Dokumenttype.REISE_ARBEID_SØKNAD_VEDLEGG,
+                    vedtaksbrev = Dokumenttype.REISE_ARBEID_VEDTAKSBREV,
+                    frittståendeBrev = Dokumenttype.REISE_ARBEID_FRITTSTÅENDE_BREV,
+                    interntVedtak = Dokumenttype.REISE_ARBEID_INTERNT_VEDTAK,
+                    klageVedtaksbrev = Dokumenttype.REISE_ARBEID_KLAGE_VEDTAKSBREV,
+                    klageInterntVedtak = Dokumenttype.REISE_ARBEID_KLAGE_INTERNT_VEDTAK,
                     kjøreliste = null,
                     kjørelisteVedlegg = null,
                 )

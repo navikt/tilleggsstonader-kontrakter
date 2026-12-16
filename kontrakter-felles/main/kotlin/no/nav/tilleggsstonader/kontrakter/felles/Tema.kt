@@ -28,4 +28,5 @@ fun Stønadstype.tilTema(): Tema =
         Stønadstype.FLYTTING_TSR -> Tema.TSR
         Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO -> Tema.TSO
         Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSR -> Tema.TSR
+        Stønadstype.REISE_ARBEID -> Tema.TSR
     }

@@ -62,7 +62,7 @@ enum class Rettighet(
         "Reise ved start/slutt aktivitet og hjemreiser tilleggsstønad",
         Stønadstype.REISE_OPPSTART_AVSLUTNING_HJEMREISE_TSO,
     ),
-    REISE_ARBEIDSSSØKERE("TSRREISARB", "Reisestønader til arbeidssøkere"),
+    REISE_ARBEIDSSSØKERE("TSRREISARB", "Reisestønader til arbeidssøkere", Stønadstype.REISE_ARBEID),
     REISE("TSOREISARB", "Reisestønader til arbeidssøkere tilleggsstønad"),
     PASS_AV_BARN_ARBEIDSSSØKERE("TSRTILBARN", "Pass av barn arbeidssøkere", Stønadstype.BARNETILSYN),
     PASS_AV_BARN("TSOTILBARN", "Pass av barn tilleggsstønad", Stønadstype.BARNETILSYN),
